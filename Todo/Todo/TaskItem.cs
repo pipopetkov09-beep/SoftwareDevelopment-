@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace Todo
 {
-    internal class TodoItem
+    public class TodoItem
     {
         private string title;
         private DateTime dueDate;
@@ -28,20 +29,8 @@ namespace Todo
             }
         }
         public string Description { get; set; }
-        public DateTime DueDate
-        {
-            get
-            {
-                return dueDate;
-            }
-            set
-            {
-                if (value < DateTime.Today)
-                    throw new ArgumentException("Крайната дата не трябва да е в миналото");
-
-                dueDate = value;
-            }
-        }
+        public DateTime DueDate { get; set; }
+        
         public bool IsCompleted
         {
             get
@@ -54,16 +43,34 @@ namespace Todo
             }
         }
 
+      
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+            if (dueDate.Date < DateTime.Today)
+                throw new ArgumentException("Кражйнаата дата не трябва да е в миналотот!");
 
             Id = id;
             Title = title;
             Description = description;
             DueDate = dueDate;
-            IsCompleted = false;
+            IsCompleted = isCompleted;
+
+        }
+
+        [JsonConstructor]
+        public TodoItem(int id, string title, string description, DateTime dueDate, bool isCompleted)
+        {
+            if (id <= 0)
+                throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+            
+
+            Id = id;
+            Title = title;
+            Description = description;
+            DueDate = dueDate;
+            IsCompleted = isCompleted;
 
         }
 
